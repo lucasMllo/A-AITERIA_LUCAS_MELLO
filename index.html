@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Açaí do Bosque: monte seu copo com tamanho, calda e adicionais.">
+    <title>Açaí do Bosque | Monte seu copo</title>
+    <style>
+:root {
+    --fundo: #f6f1e7;
+    --papel: #ffffff;
+    --verde: #1f4d3a;
+    --verde-claro: #e3efe7;
+    --roxo: #4a2370;
+    --laranja: #e8833a;
+    --texto: #23302a;
+    --suave: #6b7a72;
+    --linha: #ddd5c4;
+    --erro: #b3261e;
+    --raio: 18px;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    line-height: 1.6;
+}
+
+h1, h2, h3, p { margin-top: 0; }
+button, input, select, textarea { font: inherit; }
+a { color: inherit; text-decoration: none; }
+
+/* ---------- topo ---------- */
+.topo {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px max(20px, calc((100% - 1040px) / 2));
+    background: var(--verde);
+    color: #fff;
+}
+.marca { font-size: 20px; letter-spacing: .02em; }
+.marca strong { color: var(--laranja); }
+.topo-nav { display: flex; gap: 18px; font-size: 14px; }
+.topo-nav a { opacity: .85; }
+.topo-nav a:hover { opacity: 1; text-decoration: underline; }
+
+/* ---------- capa ---------- */
+.capa {
+    max-width: 1040px;
+    margin: 28px auto;
+    padding: clamp(32px, 6vw, 70px);
+    border-radius: 28px;
+    background: linear-gradient(135deg, var(--roxo), #2d1647);
+    color: #fff;
+}
+.capa-etiqueta {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 4px 12px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, .15);
+    font-size: 13px;
+}
+.capa h1 { margin-bottom: 12px; font-size: clamp(34px, 6vw, 56px); line-height: 1.1; }
+.capa-texto { max-width: 420px; opacity: .85; }
+
+.botao {
+    display: inline-block;
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--laranja);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .15s, filter .15s;
+}
+.botao:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.botao-cheio { width: 100%; text-align: center; }
+.botao-claro { background: var(--verde); }
+.botao-link {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 8px;
+    border: 0;
+    background: none;
+    color: var(--suave);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* ---------- layout ---------- */
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 22px;
+    align-items: start;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+.coluna { display: grid; gap: 18px; }
+
+.bloco {
+    padding: 24px;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    background: var(--papel);
+}
+.bloco.larga { max-width: 1000px; margin: 22px auto 50px; }
+main > .bloco.larga { width: calc(100% - 40px); }
+
+.bloco h2 { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; font-size: 20px; color: var(--verde); }
+.passo {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--verde);
+    color: #fff;
+    font-size: 14px;
+}
+
+/* ---------- chips ---------- */
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.chip {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 12px 14px;
+    border: 2px solid var(--linha);
+    border-radius: 14px;
+    background: var(--fundo);
+    color: var(--texto);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+}
+.chip small { color: var(--suave); }
+.chip:hover:not(:disabled) { border-color: var(--verde); }
+.chip[aria-pressed="true"] { border-color: var(--verde); background: var(--verde-claro); }
+.chip:disabled { opacity: .4; cursor: not-allowed; }
+
+.grupo-extras { margin-bottom: 16px; }
+.grupo-extras h3 { margin-bottom: 8px; font-size: 14px; color: var(--suave); text-transform: uppercase; letter-spacing: .08em; }
+
+.dica { margin: 12px 0 0; color: var(--suave); font-size: 13px; }
+.aviso { margin: 12px 0 0; padding: 10px 14px; border-radius: 10px; background: #fff3e0; color: #8a4b0a; font-size: 14px; }
+.erro { margin: 14px 0 0; padding: 10px 14px; border-radius: 10px; background: #fdecea; color: var(--erro); font-size: 14px; }
+
+/* ---------- formulário ---------- */
+.campo { margin: 0 0 16px; padding: 0; border: 0; }
+.rotulo { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; }
+input[type="text"], input[type="tel"], select, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid var(--linha);
+    border-radius: 12px;
+    background: var(--fundo);
+    color: var(--texto);
+}
+input:focus, select:focus, textarea:focus, .chip:focus-visible, .botao:focus-visible {
+    outline: 3px solid var(--laranja);
+    outline-offset: 2px;
+}
+.opcoes-linha { display: flex; flex-wrap: wrap; gap: 18px; }
+.opcoes-linha .rotulo { width: 100%; margin-bottom: 0; }
+.radio-simples { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.radio-simples input { accent-color: var(--verde); }
+
+/* ---------- carrinho ---------- */
+.carrinho {
+    position: sticky;
+    top: 76px;
+    padding: 22px;
+    border: 2px solid var(--verde);
+    border-radius: var(--raio);
+    background: var(--papel);
+}
+.carrinho h2 { margin-bottom: 12px; color: var(--verde); font-size: 20px; }
+.linhas { margin: 0; padding: 0; list-style: none; }
+.linhas li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px dashed var(--linha); font-size: 14px; }
+.linhas li span:last-child { white-space: nowrap; font-weight: 700; }
+.total { display: flex; align-items: baseline; justify-content: space-between; margin: 16px 0; }
+.total strong { color: var(--roxo); font-size: 28px; }
+
+.caixa-ok { margin-top: 18px; padding: 16px; border-radius: 14px; background: var(--verde-claro); }
+.caixa-ok h3 { margin-bottom: 8px; color: var(--verde); }
+.caixa-ok p { font-size: 14px; }
+
+/* ---------- acompanhar ---------- */
+.busca { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+.resultado-busca { margin-top: 18px; padding: 18px; border-radius: 14px; background: var(--fundo); }
+.etapas { margin: 14px 0 0; padding: 0; list-style: none; }
+.etapas li { display: flex; align-items: center; gap: 10px; padding: 6px 0; color: var(--suave); }
+.etapas li::before { content: "○"; font-size: 18px; }
+.etapas li.feito { color: var(--verde); font-weight: 700; }
+.etapas li.feito::before { content: "●"; }
+
+.rodape { padding: 28px; background: var(--verde); color: #fff; text-align: center; font-size: 14px; }
+.rodape p { margin: 0; }
+
+/* ---------- celular ---------- */
+@media (max-width: 820px) {
+    .layout { grid-template-columns: 1fr; }
+    .carrinho { position: static; }
+    .topo-nav { display: none; }
+}
+@media (max-width: 480px) {
+    .busca { grid-template-columns: 1fr; }
+    .grade { grid-template-columns: 1fr 1fr; }
+}
+
+</style>
+    </head>
+<body>
+    <header class="topo">
+        <a class="marca" href="#inicio">🌿 Açaí do <strong>Bosque</strong></a>
+        <nav class="topo-nav" aria-label="Navegação principal">
+            <a href="#monte">Monte seu copo</a>
+            <a href="#dados">Seus dados</a>
+            <a href="#acompanhe">Acompanhar</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="capa" id="inicio">
+            <p class="capa-etiqueta">Cremoso, gelado e do seu jeito</p>
+            <h1>Do bosque<br>para o seu copo.</h1>
+            <p class="capa-texto">Escolha o tamanho, a calda e os adicionais. O total aparece na hora.</p>
+            <a class="botao" href="#monte">Começar meu copo</a>
+        </section>
+
+        <div class="layout">
+            <div class="coluna">
+                <section class="bloco" id="monte">
+                    <h2><span class="passo">1</span> Tamanho</h2>
+                    <div id="lista-tamanhos" class="grade"></div>
+                    <p id="dica-limite" class="dica"></p>
+                </section>
+
+                <section class="bloco">
+                    <h2><span class="passo">2</span> Calda</h2>
+                    <div id="lista-caldas" class="grade"></div>
+                </section>
+
+                <section class="bloco">
+                    <h2><span class="passo">3</span> Adicionais</h2>
+                    <div id="lista-extras"></div>
+                    <p id="aviso-extras" class="aviso" role="status" hidden></p>
+                </section>
+
+                <section class="bloco">
+                    <h2><span class="passo">4</span> Recado para a cozinha</h2>
+                    <label class="rotulo" for="recado">Opcional</label>
+                    <textarea id="recado" rows="3" maxlength="300" placeholder="Ex.: calda separada, pouca granola..."></textarea>
+                </section>
+
+                <section class="bloco" id="dados">
+                    <h2><span class="passo">5</span> Seus dados</h2>
+
+                    <div class="campo">
+                        <label class="rotulo" for="nome">Nome</label>
+                        <input id="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?">
+                    </div>
+
+                    <div class="campo">
+                        <label class="rotulo" for="fone">Telefone com DDD</label>
+                        <input id="fone" type="tel" inputmode="numeric" maxlength="15" placeholder="(00) 00000-0000">
+                    </div>
+
+                    <fieldset class="campo opcoes-linha">
+                        <legend class="rotulo">Como quer receber?</legend>
+                        <label class="radio-simples"><input type="radio" name="modo" value="entrega" checked> Entrega</label>
+                        <label class="radio-simples"><input type="radio" name="modo" value="retirada"> Retirar na loja</label>
+                    </fieldset>
+
+                    <div class="campo" id="campo-zona">
+                        <label class="rotulo" for="zona">Região de entrega</label>
+                        <select id="zona">
+                            <option value="">Selecione a região</option>
+                        </select>
+                        <p id="info-zona" class="dica"></p>
+                    </div>
+
+                    <p id="erro-form" class="erro" role="alert" hidden></p>
+                </section>
+            </div>
+
+            <aside class="carrinho" aria-label="Resumo do pedido">
+                <h2>Seu copo</h2>
+                <ul id="linhas-resumo" class="linhas"></ul>
+                <div class="total">
+                    <span>Total</span>
+                    <strong id="valor-total">R$ 0,00</strong>
+                </div>
+                <button id="btn-finalizar" class="botao botao-cheio" type="button">Finalizar pedido</button>
+                <button id="btn-limpar" class="botao-link" type="button">Começar de novo</button>
+
+                <div id="caixa-ok" class="caixa-ok" hidden>
+                    <h3>Pedido pronto! 🎉</h3>
+                    <p>Seu código: <strong id="codigo-ok"></strong></p>
+                    <p id="prazo-ok"></p>
+                    <button id="btn-copiar" class="botao botao-cheio botao-claro" type="button">Copiar pedido</button>  
+                </div>
+            </aside>
+        </div>
+
+        <section class="bloco larga" id="acompanhe">
+            <h2>Acompanhe seu pedido</h2>
+            <div class="busca">
+                <input id="busca-codigo" type="text" placeholder="Digite o código (ex.: BOS-1A2B3C)" autocomplete="off">
+                <button id="btn-buscar" class="botao" type="button">Consultar</button>
+            </div>
+            <div id="resultado-busca" class="resultado-busca" aria-live="polite" hidden></div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <p>🌿 Açaí do Bosque · Projeto escolar</p>
+    </footer>
+<script>
+"use strict";
+
+/* ============================================================
+   DADOS DO CARDÁPIO
+   Tudo que aparece na tela nasce destas listas.
+   ============================================================ */
+
+const TAMANHOS = [
+    { nome: "Pequeno", ml: 300,  preco: 11, maxExtras: 2 },
+    { nome: "Médio",   ml: 500,  preco: 15, maxExtras: 4 },
+    { nome: "Grande",  ml: 700,  preco: 19, maxExtras: 6 },
+    { nome: "Família", ml: 1000, preco: 26, maxExtras: 8 }
+];
+
+const CALDAS = [
+    { nome: "Sem calda",        preco: 0 },
+    { nome: "Chocolate",        preco: 0 },
+    { nome: "Morango",          preco: 0 },
+    { nome: "Leite condensado", preco: 2 }
+];
+
+const EXTRAS = [
+    {
+        grupo: "Frutas",
+        itens: [
+            { nome: "Banana",   preco: 2 },
+            { nome: "Morango",  preco: 3 },
+            { nome: "Kiwi",     preco: 3 },
+            { nome: "Uva",      preco: 2 },
+            { nome: "Manga",    preco: 2 }
+        ]
+    },
+    {
+        grupo: "Crocantes e cremes",
+        itens: [
+            { nome: "Granola",          preco: 2 },
+            { nome: "Paçoca",           preco: 2 },
+            { nome: "Amendoim",         preco: 2 },
+            { nome: "Biscoito",         preco: 3 },
+            { nome: "Confete",          preco: 2 },
+            { nome: "Leite em pó",      preco: 2 },
+            { nome: "Creme de avelã",   preco: 4 }
+        ]
+    },
+    {
+        grupo: "Mel e caldas extras",
+        itens: [
+            { nome: "Mel",                 preco: 2 },
+            { nome: "Calda de chocolate",  preco: 2 },
+            { nome: "Calda de morango",    preco: 2 }
+        ]
+    }
+];
+
+const REGIOES = [
+    { nome: "Centro",          taxa: 4,  prazo: "20 a 35 min" },
+    { nome: "Jardim das Flores", taxa: 8, prazo: "30 a 50 min" },
+    { nome: "Vila Nova",       taxa: 8,  prazo: "30 a 50 min" },
+    { nome: "Distrito Industrial", taxa: 12, prazo: "40 a 60 min" }
+];
+
+const PRAZO_RETIRADA = "15 a 25 min";
+const CHAVE_PEDIDOS = "acai-bosque:pedidos";
+
+/* Etapas da simulação de acompanhamento (minutos desde o pedido). */
+const ETAPAS = [
+    { minuto: 0, entrega: "Pedido recebido",    retirada: "Pedido recebido" },
+    { minuto: 1, entrega: "Preparando seu copo", retirada: "Preparando seu copo" },
+    { minuto: 4, entrega: "Saiu para entrega",  retirada: "Pronto para retirar" },
+    { minuto: 8, entrega: "Entregue",           retirada: "Retirado" }
+];
+
+/* ============================================================
+   ESTADO
+   ============================================================ */
+
+const estado = {
+    tamanho: TAMANHOS[1],
+    calda: CALDAS[1],
+    extras: [],            // nomes dos adicionais, na ordem em que foram marcados
+    ultimoTexto: ""
+};
+
+/* ============================================================
+   UTILITÁRIOS
+   ============================================================ */
+
+const $ = (seletor) => document.querySelector(seletor);
+
+function brl(valor) {
+    return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+
+function achar(lista, nome) {
+    return lista.find((item) => item.nome === nome);
+}
+
+function todosExtras() {
+    return EXTRAS.flatMap((g) => g.itens);
+}
+
+function modoEscolhido() {
+    return document.querySelector('input[name="modo"]:checked').value;
+}
+
+function regiaoEscolhida() {
+    return achar(REGIOES, $("#zona").value) || null;
+}
+
+function mostrar(elemento, texto) {
+    elemento.textContent = texto;
+    elemento.hidden = false;
+}
+
+function esconder(elemento) {
+    elemento.textContent = "";
+    elemento.hidden = true;
+}
+
+/* ============================================================
+   DESENHO DA TELA
+   ============================================================ */
+
+function criarChip(titulo, detalhe, marcado, desativado, aoClicar) {
+    const botao = document.createElement("button");
+    const nome = document.createElement("span");
+    const info = document.createElement("small");
+
+    botao.type = "button";
+    botao.className = "chip";
+    botao.disabled = desativado;
+    botao.setAttribute("aria-pressed", String(marcado));
+
+    nome.textContent = titulo;
+    info.textContent = detalhe;
+    botao.append(nome, info);
+    botao.addEventListener("click", aoClicar);
+
+    return botao;
+}
+
+function desenharTamanhos() {
+    const caixa = $("#lista-tamanhos");
+    caixa.replaceChildren();
+
+    TAMANHOS.forEach((tam) => {
+        const ativo = tam === estado.tamanho;
+        caixa.appendChild(
+            criarChip(`${tam.nome} · ${tam.ml} ml`, brl(tam.preco), ativo, false, () => {
+                estado.tamanho = tam;
+                cortarExcedentes();
+                desenharTudo();
+            })
+        );
+    });
+
+    $("#dica-limite").textContent =
+        `O copo ${estado.tamanho.nome.toLowerCase()} aceita até ${estado.tamanho.maxExtras} adicionais.`;
+}
+
+function desenharCaldas() {
+    const caixa = $("#lista-caldas");
+    caixa.replaceChildren();
+
+    CALDAS.forEach((calda) => {
+        const detalhe = calda.preco ? `+ ${brl(calda.preco)}` : "Sem custo";
+        caixa.appendChild(
+            criarChip(calda.nome, detalhe, calda === estado.calda, false, () => {
+                estado.calda = calda;
+                desenharTudo();
+            })
+        );
+    });
+}
+
+function desenharExtras() {
+    const caixa = $("#lista-extras");
+    caixa.replaceChildren();
+
+    const cheio = estado.extras.length >= estado.tamanho.maxExtras;
+
+    EXTRAS.forEach((grupo) => {
+        const secao = document.createElement("div");
+        const titulo = document.createElement("h3");
+        const grade = document.createElement("div");
+
+        secao.className = "grupo-extras";
+        grade.className = "grade";
+        titulo.textContent = grupo.grupo;
+
+        grupo.itens.forEach((extra) => {
+            const marcado = estado.extras.includes(extra.nome);
+            grade.appendChild(
+                criarChip(extra.nome, `+ ${brl(extra.preco)}`, marcado, cheio && !marcado, () => {
+                    alternarExtra(extra.nome);
+                })
+            );
+        });
+
+        secao.append(titulo, grade);
+        caixa.appendChild(secao);
+    });
+
+    const aviso = $("#aviso-extras");
+    if (cheio) {
+        mostrar(aviso, `Limite de ${estado.tamanho.maxExtras} adicionais atingido para este tamanho.`);
+    } else {
+        esconder(aviso);
+    }
+}
+
+function desenharZonas() {
+    const select = $("#zona");
+
+    REGIOES.forEach((regiao) => {
+        const opcao = document.createElement("option");
+        opcao.value = regiao.nome;
+        opcao.textContent = regiao.nome;
+        select.appendChild(opcao);
+    });
+}
+
+function desenharResumo() {
+    const lista = $("#linhas-resumo");
+    lista.replaceChildren();
+
+    montarLinhas().forEach(([nome, valor]) => {
+        const li = document.createElement("li");
+        const a = document.createElement("span");
+        const b = document.createElement("span");
+        a.textContent = nome;
+        b.textContent = brl(valor);
+        li.append(a, b);
+        lista.appendChild(li);
+    });
+
+    $("#valor-total").textContent = brl(calcularTotal());
+}
+
+function desenharInfoZona() {
+    const modo = modoEscolhido();
+    const info = $("#info-zona");
+    const regiao = regiaoEscolhida();
+
+    $("#campo-zona").hidden = modo === "retirada";
+
+    if (modo === "retirada") {
+        info.textContent = "";
+    } else if (regiao) {
+        info.textContent = `Taxa: ${brl(regiao.taxa)} · Prazo estimado: ${regiao.prazo}`;
+    } else {
+        info.textContent = "Escolha a região para ver taxa e prazo.";
+    }
+}
+
+function desenharTudo() {
+    desenharTamanhos();
+    desenharCaldas();
+    desenharExtras();
+    desenharInfoZona();
+    desenharResumo();
+}
+
+/* ============================================================
+   REGRAS DO PEDIDO
+   ============================================================ */
+
+function alternarExtra(nome) {
+    const indice = estado.extras.indexOf(nome);
+
+    if (indice >= 0) {
+        estado.extras.splice(indice, 1);
+    } else if (estado.extras.length < estado.tamanho.maxExtras) {
+        estado.extras.push(nome);
+    }
+
+    desenharTudo();
+}
+
+function cortarExcedentes() {
+    const limite = estado.tamanho.maxExtras;
+    if (estado.extras.length > limite) {
+        estado.extras = estado.extras.slice(0, limite);
+    }
+}
+
+function taxaAtual() {
+    if (modoEscolhido() === "retirada") return 0;
+    const regiao = regiaoEscolhida();
+    return regiao ? regiao.taxa : 0;
+}
+
+function prazoAtual() {
+    if (modoEscolhido() === "retirada") return PRAZO_RETIRADA;
+    const regiao = regiaoEscolhida();
+    return regiao ? regiao.prazo : "";
+}
+
+/* Cada linha é [descrição, valor]. */
+function montarLinhas() {
+    const linhas = [
+        [`${estado.tamanho.nome} (${estado.tamanho.ml} ml)`, estado.tamanho.preco],
+        [`Calda: ${estado.calda.nome}`, estado.calda.preco]
+    ];
+
+    estado.extras.forEach((nome) => {
+        const extra = achar(todosExtras(), nome);
+        linhas.push([nome, extra.preco]);
+    });
+
+    if (modoEscolhido() === "entrega" && regiaoEscolhida()) {
+        linhas.push([`Entrega (${regiaoEscolhida().nome})`, taxaAtual()]);
+    }
+
+    return linhas;
+}
+
+function calcularTotal() {
+    return montarLinhas().reduce((soma, [, valor]) => soma + valor, 0);
+}
+
+/* ============================================================
+   FORMULÁRIO
+   ============================================================ */
+
+function mascararTelefone() {
+    const campo = $("#fone");
+    const n = campo.value.replace(/\D/g, "").slice(0, 11);
+
+    if (n.length === 0) campo.value = "";
+    else if (n.length <= 2) campo.value = `(${n}`;
+    else if (n.length <= 6) campo.value = `(${n.slice(0, 2)}) ${n.slice(2)}`;
+    else if (n.length <= 10) campo.value = `(${n.slice(0, 2)}) ${n.slice(2, 6)}-${n.slice(6)}`;
+    else campo.value = `(${n.slice(0, 2)}) ${n.slice(2, 7)}-${n.slice(7)}`;
+}
+
+/* Retorna a mensagem de erro, ou "" se estiver tudo certo. */
+function conferirFormulario() {
+    if ($("#nome").value.trim().length < 2) return "Digite seu nome.";
+
+    const digitos = $("#fone").value.replace(/\D/g, "");
+    if (digitos.length < 10) return "Digite um telefone com DDD.";
+
+    if (modoEscolhido() === "entrega" && !regiaoEscolhida()) {
+        return "Escolha a região de entrega.";
+    }
+
+    return "";
+}
+
+/* ============================================================
+   FINALIZAR E SALVAR
+   ============================================================ */
+
+function gerarCodigo() {
+    return "BOS-" + Date.now().toString(36).slice(-4).toUpperCase() +
+        Math.floor(Math.random() * 36 ** 2).toString(36).toUpperCase().padStart(2, "0");
+}
+
+function lerPedidos() {
+    try {
+        return JSON.parse(localStorage.getItem(CHAVE_PEDIDOS) || "[]");
+    } catch {
+        return [];
+    }
+}
+
+function guardarPedido(pedido) {
+    try {
+        const todos = lerPedidos();
+        todos.push(pedido);
+        localStorage.setItem(CHAVE_PEDIDOS, JSON.stringify(todos));
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+function textoDoPedido(p) {
+    const linhas = p.linhas.map(([nome, valor]) => `- ${nome}: ${brl(valor)}`);
+
+    return [
+        "🌿 AÇAÍ DO BOSQUE",
+        `Código: ${p.codigo}`,
+        `Cliente: ${p.nome} (${p.fone})`,
+        p.modo === "entrega" ? `Entrega em: ${p.regiao}` : "Retirada na loja",
+        "",
+        ...linhas,
+        "",
+        `TOTAL: ${brl(p.total)}`,
+        `Prazo estimado: ${p.prazo}`,
+        `Recado: ${p.recado || "nenhum"}`
+    ].join("\n");
+}
+
+function finalizarPedido() {
+    const erro = $("#erro-form");
+    const problema = conferirFormulario();
+
+    if (problema) {
+        mostrar(erro, problema);
+        return;
+    }
+    esconder(erro);
+
+    const pedido = {
+        codigo: gerarCodigo(),
+        nome: $("#nome").value.trim(),
+        fone: $("#fone").value,
+        modo: modoEscolhido(),
+        regiao: regiaoEscolhida() ? regiaoEscolhida().nome : "",
+        linhas: montarLinhas(),
+        total: calcularTotal(),
+        prazo: prazoAtual(),
+        recado: $("#recado").value.trim(),
+        criadoEm: Date.now()
+    };
+
+    const salvou = guardarPedido(pedido);
+    estado.ultimoTexto = textoDoPedido(pedido);
+
+    $("#codigo-ok").textContent = pedido.codigo;
+    $("#prazo-ok").textContent = salvou
+        ? `Prazo estimado: ${pedido.prazo}.`
+        : "Não foi possível salvar neste navegador. Copie o pedido antes de sair.";
+    $("#caixa-ok").hidden = false;
+    $("#caixa-ok").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+async function copiarPedido() {
+    if (!estado.ultimoTexto) return;
+    const botao = $("#btn-copiar");
+
+    try {
+        await navigator.clipboard.writeText(estado.ultimoTexto);
+        botao.textContent = "Copiado! ✅";
+    } catch {
+        botao.textContent = "Não deu para copiar";
+    }
+
+    setTimeout(() => { botao.textContent = "Copiar pedido"; }, 2000);
+}
+
+function recomecar() {
+    estado.tamanho = TAMANHOS[1];
+    estado.calda = CALDAS[1];
+    estado.extras = [];
+    estado.ultimoTexto = "";
+
+    $("#nome").value = "";
+    $("#fone").value = "";
+    $("#recado").value = "";
+    $("#zona").value = "";
+    document.querySelector('input[name="modo"][value="entrega"]').checked = true;
+
+    $("#caixa-ok").hidden = true;
+    esconder($("#erro-form"));
+    desenharTudo();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ============================================================
+   ACOMPANHAR PEDIDO (simulação pelo tempo)
+   ============================================================ */
+
+function consultarPedido() {
+    const codigo = $("#busca-codigo").value.trim().toUpperCase();
+    const caixa = $("#resultado-busca");
+
+    caixa.replaceChildren();
+    caixa.hidden = false;
+
+    const titulo = document.createElement("h3");
+    const detalhe = document.createElement("p");
+
+    if (!codigo) {
+        titulo.textContent = "Digite um código";
+        caixa.appendChild(titulo);
+        return;
+    }
+
+    const pedido = lerPedidos().find((p) => p.codigo === codigo);
+
+    if (!pedido) {
+        titulo.textContent = "Pedido não encontrado";
+        detalhe.textContent = "Confira o código. Só aparecem pedidos feitos neste navegador.";
+        caixa.append(titulo, detalhe);
+        return;
+    }
+
+    titulo.textContent = `Pedido ${pedido.codigo}`;
+    detalhe.textContent = `${pedido.nome} · ${brl(pedido.total)} · prazo estimado: ${pedido.prazo}`;
+
+    const minutos = (Date.now() - pedido.criadoEm) / 60000;
+    const lista = document.createElement("ul");
+    lista.className = "etapas";
+
+    ETAPAS.forEach((etapa) => {
+        const item = document.createElement("li");
+        item.textContent = etapa[pedido.modo];
+        if (minutos >= etapa.minuto) item.className = "feito";
+        lista.appendChild(item);
+    });
+
+    const nota = document.createElement("p");
+    nota.className = "dica";
+    nota.textContent = "Simulação: as etapas avançam com o tempo, sem integração com uma loja real.";
+
+    caixa.append(titulo, detalhe, lista, nota);
+}
+
+/* ============================================================
+   INICIALIZAÇÃO
+   ============================================================ */
+
+desenharZonas();
+desenharTudo();
+
+$("#fone").addEventListener("input", mascararTelefone);
+$("#zona").addEventListener("change", () => { desenharInfoZona(); desenharResumo(); });
+document.querySelectorAll('input[name="modo"]').forEach((radio) => {
+    radio.addEventListener("change", () => { desenharInfoZona(); desenharResumo(); });
+});
+
+$("#btn-finalizar").addEventListener("click", finalizarPedido);
+$("#btn-limpar").addEventListener("click", recomecar);
+$("#btn-copiar").addEventListener("click", copiarPedido);
+$("#btn-buscar").addEventListener("click", consultarPedido);
+$("#busca-codigo").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") consultarPedido();
+});
+
+</script>
+</body>
+</html>
